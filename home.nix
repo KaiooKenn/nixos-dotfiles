@@ -3,6 +3,7 @@
 {
   imports = [
     ./theme.nix
+    ./lazyvim.nix
   ];
 
   home.username = "kaioken";
