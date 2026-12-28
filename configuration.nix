@@ -46,7 +46,7 @@
   
 
   # Configure keymap in X11
-  # services.xserver.xkb.layout = "us";
+  services.xserver.xkb.layout = "tr";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
   # Enable CUPS to print documents.
@@ -58,6 +58,11 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
+  };
+
+  console = {
+    keyMap = "trq";
+    
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -84,6 +89,12 @@
     theme = "agnoster";
   };
 
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -91,6 +102,9 @@
     wget
     git
     gh
+    kitty
+    hyprpaper
+    wofi
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
