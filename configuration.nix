@@ -84,7 +84,7 @@
 
   programs.zsh = {
     enable = true;
-    auotosuggestions.enable = true;
+    autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
     histSize = 100000;
     
