@@ -75,18 +75,27 @@
     packages = with pkgs; [
       tree
     ];
+    shell = pkgs.zsh;
   };
 
+  environment.shells = with pkgs; [ zsh ];
+
   programs.firefox.enable = true;
-  
-  programs.zsh.ohMyZsh = {
+
+  programs.zsh = {
     enable = true;
-    plugins = [
-      "git"
-      "python"
-      "man"
-    ];
-    theme = "agnoster";
+    auotosuggestions.enable = true;
+    syntaxHighlighting.enable = true;
+    histSize = 100000;
+    
+    ohMyZsh = {
+      enable = true;
+      plugins = [
+        "git"
+        "history"
+      ];
+      theme = "robbyrussell";
+    };
   };
 
   programs.hyprland = {
