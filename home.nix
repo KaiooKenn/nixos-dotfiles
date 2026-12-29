@@ -5,6 +5,7 @@
     ./modules/theme.nix
     ./modules/lazyvim.nix
     ./modules/zsh.nix
+    ./modules/kitty.nix
   ];
 
   home.username = "kaioken";

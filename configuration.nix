@@ -97,7 +97,6 @@
     wget
     git
     gh
-    kitty
     hyprpaper
     wofi
   ];
