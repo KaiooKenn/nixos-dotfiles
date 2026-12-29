@@ -7,6 +7,7 @@
     ./zsh.nix
     ./kitty.nix
     ./hyprland
+    ./quickshell
   ];
 
   home.username = "kaioken";
