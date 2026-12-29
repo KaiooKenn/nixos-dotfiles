@@ -16,6 +16,7 @@
     device = "nodev";
     efiSupport = true;
     useOSProber = true;
+    default = "2";
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
