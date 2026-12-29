@@ -101,6 +101,10 @@
     wofi
   ];
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
   environment.shells = with pkgs; [ zsh ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
