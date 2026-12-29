@@ -4,6 +4,7 @@
   imports = [
     ./theme.nix
     ./lazyvim.nix
+    ./zsh.nix
   ];
 
   home.username = "kaioken";
