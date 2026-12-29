@@ -1,17 +1,18 @@
-{ config, pkgs, ... }:
+{ inputs, config, pkgs, ... }:
 
 {
-  imports = [ lazyvim.homeManagerModules.default ];
+  imports = [ inputs.lazyvim.homeManagerModules.default ];
 
   programs.lazyvim = {
     enable = true;
 
     extras = {
       lang.nix.enable = true;
-      lang.python.enable = {
+      lang.python = {
         enable = true;
         installDependencies = true;
         installRuntimeDependencies = true;
+      };
     };
 
     extraPackages = with pkgs; [
@@ -30,11 +31,10 @@
       telescope
     ];
 
-    treesitterParsers = with pkgs.tree-sitter-grammars; [
-      tree-sitter-nix
-      tree-sitter-python
+    treesitterParsers = with pkgs.vimPlugins.nvim-treesitter-parsers; [
+      nix
+      python
     ];
   };
-};
 }
 
