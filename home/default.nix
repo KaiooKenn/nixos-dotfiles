@@ -2,10 +2,11 @@
 
 {
   imports = [
-    ./modules/theme.nix
-    ./modules/lazyvim.nix
-    ./modules/zsh.nix
-    ./modules/kitty.nix
+    ./theme.nix
+    ./lazyvim.nix
+    ./zsh.nix
+    ./kitty.nix
+    ./hyprland
   ];
 
   home.username = "kaioken";

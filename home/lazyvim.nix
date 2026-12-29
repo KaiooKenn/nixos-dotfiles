@@ -42,7 +42,6 @@
           {
             "ellisonleao/gruvbox.nvim",
             opts = {
-              -- İsteğe bağlı ayarlar: "hard", "soft" veya "" (varsayılan)
               -- contrast = "hard",
               -- transparent_mode = true,
             },
