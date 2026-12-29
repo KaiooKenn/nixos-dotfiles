@@ -2,7 +2,6 @@
 
 { 
   programs.zsh = {
-    enable = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
@@ -21,9 +20,5 @@
       nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nixos";
     };
 
-  };
-
-  home.sessionVariables = {
-    SHELL = "${pkgs.zsh}/bin/zsh";
   };
 }

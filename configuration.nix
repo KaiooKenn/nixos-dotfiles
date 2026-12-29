@@ -72,6 +72,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.kaioken = {
     isNormalUser = true;
+    shell = pkgs.zsh;
     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
@@ -86,6 +87,8 @@
     withUWSM = true;
     xwayland.enable = true;
   };
+
+  programs.zsh.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
