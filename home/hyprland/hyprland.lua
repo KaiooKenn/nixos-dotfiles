@@ -44,7 +44,7 @@ local browser = "firefox"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-	hl.exec_cmd("hyprpaper")
+	hl.exec_cmd("hyprpaper & qs")
 --	hl.exec_cmd("nm-applet")
 --	hl.exec_cmd("waybar & hyprpaper & firefox")
 end)
@@ -86,8 +86,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        gaps_in  = 3,
+        gaps_out = 8,
 
         border_size = 2,
 
@@ -106,8 +106,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        rounding       = 5,
+        rounding_power = 1,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 0.95,
@@ -300,8 +300,10 @@ hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "r+1" }))
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "r-1" }))
+hl.bind(mainMod .. " + CTRL + left",   hl.dsp.focus({ workspace = "r-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
