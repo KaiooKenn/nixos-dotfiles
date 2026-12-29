@@ -2,9 +2,9 @@
 
 {
   imports = [
-    ./theme.nix
-    ./lazyvim.nix
-    ./zsh.nix
+    ./modules/theme.nix
+    ./modules/lazyvim.nix
+    ./modules/zsh.nix
   ];
 
   home.username = "kaioken";
