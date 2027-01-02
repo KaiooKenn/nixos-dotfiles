@@ -14,7 +14,7 @@
   boot.loader.limine = {
     enable = true;
     maxGenerations = 5; # keeps /boot from filling up
-    # secureBoot.enable = true; # step 2: only after the sbctl keys are enrolled
+    secureBoot.enable = true; 
 
     # Prepended to limine.conf, so it wins over the module's "default_entry: 1".
     extraConfig = ''
