@@ -10,13 +10,23 @@
       ./hardware-configuration.nix
     ];
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.grub = {
+  # Limine boot loader, with Windows as the default entry.
+  boot.loader.limine = {
     enable = true;
-    device = "nodev";
-    efiSupport = true;
-    useOSProber = true;
-    default = "2";
+    maxGenerations = 5; # keeps /boot from filling up
+    # secureBoot.enable = true; # step 2: only after the sbctl keys are enrolled
+
+    # Prepended to limine.conf, so it wins over the module's "default_entry: 1".
+    extraConfig = ''
+      default_entry: Windows
+    '';
+
+    # Reboots into the firmware's own Windows entry.
+    extraEntries = ''
+      /Windows
+        protocol: efi_boot_entry
+        entry: Windows Boot Manager
+    '';
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -97,6 +107,8 @@
     wget
     git
     gh
+    sbctl
+    efibootmgr
     hyprpaper
     wofi
   ];
